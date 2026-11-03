@@ -69,3 +69,8 @@ pnpm dev
 ```
 
 Your app template should now be running on [localhost:3000](http://localhost:3000).
+
+
+## Mobile accessibility and privacy
+
+Before production use on phones or low-resource Android devices, review the [accessibility and TalkBack checklist](docs/ACCESSIBILITY.md). It covers focus order, screen-reader announcements, narrow-screen behavior, reduced-motion expectations, release testing, and deployment privacy checks. Never commit API keys or local environment files; keep provider credentials in deployment environment variables.

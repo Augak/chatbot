@@ -1,76 +1,65 @@
-<a href="https://chat.vercel.ai/">
-  <img alt="Next.js 14 and App Router-ready AI chatbot." src="app/(chat)/opengraph-image.png">
-  <h1 align="center">Chat SDK</h1>
-</a>
-
+<!-- Presentation update for Augak/chatbot; keep this a restrained project identity, not a product screenshot. -->
 <p align="center">
-    Chat SDK is a free, open-source template built with Next.js and the AI SDK that helps you quickly build powerful chatbot applications.
+  <img src="assets/chatbot-banner.svg" alt="Chat SDK — a clear, quiet workspace for building AI chat" width="100%" />
 </p>
 
+<h1 align="center">Chat SDK</h1>
+
+<p align="center">An open-source Next.js starting point for building AI chat experiences with the AI SDK.</p>
+
 <p align="center">
-  <a href="https://chat-sdk.dev"><strong>Read Docs</strong></a> ·
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#model-providers"><strong>Model Providers</strong></a> ·
-  <a href="#deploy-your-own"><strong>Deploy Your Own</strong></a> ·
-  <a href="#running-locally"><strong>Running locally</strong></a>
+  <a href="#features">Features</a> · <a href="#model-providers">Model providers</a> · <a href="#running-locally">Run locally</a> · <a href="docs/ACCESSIBILITY.md">Accessibility & privacy</a>
 </p>
-<br/>
+
+> This repository is the Augak-maintained `chatbot` project. It combines the Next.js App Router, AI SDK, Auth.js, PostgreSQL persistence and Vercel Blob; configure the providers and services you intend to use before deploying.
 
 ## Features
 
-- [Next.js](https://nextjs.org) App Router
-  - Advanced routing for seamless navigation and performance
-  - React Server Components (RSCs) and Server Actions for server-side rendering and increased performance
-- [AI SDK](https://ai-sdk.dev/docs/introduction)
-  - Unified API for generating text, structured objects, and tool calls with LLMs
-  - Hooks for building dynamic chat and generative user interfaces
-  - Supports xAI (default), OpenAI, Fireworks, and other model providers
-- [shadcn/ui](https://ui.shadcn.com)
-  - Styling with [Tailwind CSS](https://tailwindcss.com)
-  - Component primitives from [Radix UI](https://radix-ui.com) for accessibility and flexibility
-- Data Persistence
-  - [Neon Serverless Postgres](https://vercel.com/marketplace/neon) for saving chat history and user data
-  - [Vercel Blob](https://vercel.com/storage/blob) for efficient file storage
-- [Auth.js](https://authjs.dev)
-  - Simple and secure authentication
+- **Next.js App Router** — React Server Components and Server Actions for server-rendered flows.
+- **AI SDK** — a unified API for model text, structured output and tool calls, with chat and generative UI hooks.
+- **Multiple model providers** — xAI is the default gateway configuration; the app also has provider setup for OpenAI and Fireworks. Other providers supported by the AI SDK can be integrated.
+- **Persistence** — Neon Serverless Postgres via Drizzle for chat and user data; Vercel Blob integration for file storage.
+- **Authentication** — Auth.js sign-in flows.
+- **UI foundation** — shadcn/ui patterns, Tailwind CSS and Radix UI primitives.
 
-## Model Providers
+This is a configurable starter rather than a hosted service. External provider accounts, credentials and database/storage setup are required for the corresponding integrations.
 
-This template uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) to access multiple AI models through a unified interface. The default configuration includes [xAI](https://x.ai) models (`grok-2-vision-1212`, `grok-3-mini`) routed through the gateway.
+## Model providers
 
-### AI Gateway Authentication
+The current configuration routes its default xAI models (`grok-2-vision-1212` and `grok-3-mini`) through [Vercel AI Gateway](https://vercel.com/docs/ai-gateway). For Vercel deployments, gateway authentication can use OIDC; deployments elsewhere need an `AI_GATEWAY_API_KEY` in their local/deployment environment. Never commit credentials.
 
-**For Vercel deployments**: Authentication is handled automatically via OIDC tokens.
-
-**For non-Vercel deployments**: You need to provide an AI Gateway API key by setting the `AI_GATEWAY_API_KEY` environment variable in your `.env.local` file.
-
-With the [AI SDK](https://ai-sdk.dev/docs/introduction), you can also switch to direct LLM providers like [OpenAI](https://openai.com), [Anthropic](https://anthropic.com), [Cohere](https://cohere.com/), and [many more](https://ai-sdk.dev/providers/ai-sdk-providers) with just a few lines of code.
-
-## Deploy Your Own
-
-You can deploy your own version of the Next.js AI Chatbot to Vercel with one click:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/templates/next.js/nextjs-ai-chatbot)
+The [AI SDK provider catalogue](https://ai-sdk.dev/providers/ai-sdk-providers) documents additional providers. Changing provider/model configuration may require corresponding environment variables and code changes.
 
 ## Running locally
 
-You will need to use the environment variables [defined in `.env.example`](.env.example) to run Next.js AI Chatbot. It's recommended you use [Vercel Environment Variables](https://vercel.com/docs/projects/environment-variables) for this, but a `.env` file is all that is necessary.
+### Prerequisites
 
-> Note: You should not commit your `.env` file or it will expose secrets that will allow others to control access to your various AI and authentication provider accounts.
+- Node.js and [pnpm](https://pnpm.io/) (the project specifies pnpm 9.12.3)
+- A PostgreSQL database and the provider/auth/storage credentials for the integrations you enable
+- [Vercel CLI](https://vercel.com/docs/cli) is optional, but can link a Vercel project and pull its environment variables
 
-1. Install Vercel CLI: `npm i -g vercel`
-2. Link local instance with Vercel and GitHub accounts (creates `.vercel` directory): `vercel link`
-3. Download your environment variables: `vercel env pull`
+Use `.env.example` as the source of required variable names. Copy it to a local environment file, fill in values for the services you use, and keep that file out of Git. The repository recommends Vercel Environment Variables for deployed configuration.
 
 ```bash
 pnpm install
-pnpm db:migrate # Setup database or apply latest database changes
+# Optional: link a Vercel project and pull its configured local variables
+vercel link
+vercel env pull
+pnpm db:migrate
 pnpm dev
 ```
 
-Your app template should now be running on [localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Database migrations need a working database connection. To run the configured Playwright suite, use `pnpm test`; `pnpm build` runs the database migration step before the Next.js build.
 
+## Project docs
 
-## Mobile accessibility and privacy
+- [Accessibility and mobile privacy checklist](docs/ACCESSIBILITY.md) — focus order, screen-reader announcements, narrow-screen behavior, reduced motion, release testing and deployment privacy.
+- [Phone-first release gate](docs/PHONE_FIRST_RELEASE_GATE.md) — additional checks before a mobile-focused release.
 
-Before production use on phones or low-resource Android devices, review the [accessibility and TalkBack checklist](docs/ACCESSIBILITY.md). It covers focus order, screen-reader announcements, narrow-screen behavior, reduced-motion expectations, release testing, and deployment privacy checks. Never commit API keys or local environment files; keep provider credentials in deployment environment variables.
+## Screenshots
+
+No verified application screenshot is checked into this repository. The existing `public/images/demo-thumbnail.png` is a demo/content asset, not a screenshot of the running interface, so this README does not present it as one.
+
+## License
+
+Licensed under [Apache License 2.0](LICENSE). The repository's existing license and upstream copyright notice are unchanged.

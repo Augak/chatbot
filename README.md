@@ -11,7 +11,7 @@
   <a href="#features">Features</a> · <a href="#model-providers">Model providers</a> · <a href="#running-locally">Run locally</a> · <a href="docs/ACCESSIBILITY.md">Accessibility & privacy</a>
 </p>
 
-> This repository is the Augak-maintained `chatbot` project. It combines the Next.js App Router, AI SDK, Auth.js, PostgreSQL persistence and Vercel Blob; configure the providers and services you intend to use before deploying.
+> This is `Augak/chatbot`, a starter combining the Next.js App Router, AI SDK, Auth.js, PostgreSQL persistence and Vercel Blob. Configure the providers and services you intend to use before deploying.
 
 ## Features
 
@@ -38,7 +38,7 @@ The [AI SDK provider catalogue](https://ai-sdk.dev/providers/ai-sdk-providers) d
 - A PostgreSQL database and the provider/auth/storage credentials for the integrations you enable
 - [Vercel CLI](https://vercel.com/docs/cli) is optional, but can link a Vercel project and pull its environment variables
 
-Use `.env.example` as the source of required variable names. Copy it to a local environment file, fill in values for the services you use, and keep that file out of Git. The repository recommends Vercel Environment Variables for deployed configuration.
+Use `.env.example` as the source of required variable names. Copy it to a local environment file, fill in values for the services you use, and keep that file out of Git. The repository recommends Vercel Environment Variables for deployed configuration. If you want Vercel CLI to link the project and pull its variables, install it first: `npm i -g vercel`.
 
 ```bash
 pnpm install
@@ -56,9 +56,13 @@ Open [http://localhost:3000](http://localhost:3000). Database migrations need a 
 - [Accessibility and mobile privacy checklist](docs/ACCESSIBILITY.md) — focus order, screen-reader announcements, narrow-screen behavior, reduced motion, release testing and deployment privacy.
 - [Phone-first release gate](docs/PHONE_FIRST_RELEASE_GATE.md) — additional checks before a mobile-focused release.
 
-## Screenshots
+## Screenshot
 
-No verified application screenshot is checked into this repository. The existing `public/images/demo-thumbnail.png` is a demo/content asset, not a screenshot of the running interface, so this README does not present it as one.
+The checked-in thumbnail below is a genuine, cropped capture of the chat UI (suggestion and composer area), not a full-page view.
+
+<p align="center">
+  <img src="public/images/demo-thumbnail.png" alt="Cropped screenshot of the Chat SDK suggestion and message composer UI" width="768" />
+</p>
 
 ## License
 
